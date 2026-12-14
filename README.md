@@ -9,6 +9,8 @@
 ![Bash](https://img.shields.io/badge/Shell-Bash-4EAA25.svg)
 ![Platform](https://img.shields.io/badge/Platform-Ubuntu%20%2F%20Linux-E95420.svg)
 
+[🇬🇧 English](#-features) · [🇮🇷 فارسی](#-راهنمای-فارسی)
+
 </div>
 
 ---
@@ -104,6 +106,105 @@ nano ~/.config/ctos-login/config
 ## 🗑️ Uninstall
 
 Remove everything cleanly in one command:
+
+```bash
+./uninstall.sh
+```
+
+---
+
+## 🇮🇷 راهنمای فارسی
+
+<div dir="rtl">
+
+ظاهر صفحه ورود SSH سرور اوبونتو یا لینوکس خودتان را شبیه ترمینال هکرهای بازی **Watch Dogs (ctOS / DedSec)** کنید!
+
+### ✨ امکانات
+- 🟢 **نوار لودینگ `Connecting`** با ظاهر سبز پیکسلی در لحظه ورود
+- 🖼️ **نمایش عکس در ترمینال (`chafa`)** — هر عکس `.jpg` یا `.png` دلخواهی را به صورت خط‌به‌خط و متحرک رندر می‌کند (اختیاری)
+- ⚡ **افکت گلیچ روی نام دلخواه** — نمایش اسم شما با فونت `figlet` و تغییر رنگ **سفید ← قرمز ← سبز نئونی**
+- 💬 **جملات هکری** با افکت تایپ شدن
+- 📊 **نمایش اطلاعات زنده سرور و امنیت**:
+  - نام هاست (`NODE_HOST`) و کاربران آنلاین
+  - آی‌پی سرور (`SERVER_IP`) و آی‌پی کلاینت شما
+  - تاریخ و ساعت به همراه منطقه زمانی (`LOCAL_TIME`)
+  - آپتایم (`UPTIME`) و تعداد ورودهای ناموفق ۲۴ ساعت اخیر (`FAILED_AUTH`)
+  - بخش مجزای سخت‌افزار: مصرف **CPU**، **RAM** و **Disk**
+- 🔒 **فقط هنگام SSH اجرا می‌شود** تا توی شل‌های عادی و تکراری مزاحم نشود
+
+### 🚀 نصب سریع
+
+</div>
+
+```bash
+git clone https://github.com/nonnoqteh/ctos-login.git
+cd ctos-login
+chmod +x install.sh uninstall.sh banner.sh
+./install.sh
+```
+
+<div dir="rtl">
+
+اسکریپت نصب از شما می‌پرسد:
+1. **متن دلخواه بنر** (مثلاً `non.noqteh` یا اسم سرور خودتان)
+2. **مسیر عکس دلخواه** (مثلاً `~/hands.jpg` — اگر نمی‌خواهید خالی بگذارید)
+
+پکیج‌های `figlet` و `chafa` به صورت خودکار نصب می‌شوند و تنظیمات به `~/.bashrc` اضافه می‌گردد.
+
+### ⚡ نصب یک‌خطی با فلگ (بدون سوال)
+
+</div>
+
+```bash
+./install.sh --name "YourName" --image ~/your-image.jpg
+```
+
+<div dir="rtl">
+
+### 🧪 تست بدون قطع کردن SSH
+
+</div>
+
+```bash
+DEDSEC_SHOWN= SSH_CONNECTION=1 bash
+```
+
+<div dir="rtl">
+
+### ⚙️ شخصی‌سازی
+هر زمان خواستید می‌توانید تنظیمات را از فایل `~/.config/ctos-login/config` تغییر دهید:
+
+</div>
+
+```bash
+nano ~/.config/ctos-login/config
+```
+
+<div dir="rtl">
+
+- **فعال‌سازی شمارش ورودهای ناموفق برای یوزرهای غیر از `root`**:
+
+</div>
+
+```bash
+sudo usermod -aG adm $USER
+```
+
+<div dir="rtl">
+
+- **تنظیم ساعت سرور روی منطقه زمانی ایران**:
+
+</div>
+
+```bash
+sudo timedatectl set-timezone Asia/Tehran
+```
+
+<div dir="rtl">
+
+### 🗑️ حذف کامل
+
+</div>
 
 ```bash
 ./uninstall.sh
