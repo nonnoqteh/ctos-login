@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)"
+RAW_BASE="https://raw.githubusercontent.com/nonnoqteh/ctos-login/main"
 INSTALL_DIR="${HOME}/.config/ctos-login"
 BASHRC_FILE="${HOME}/.bashrc"
 
@@ -31,13 +32,13 @@ done
 
 echo "=== ctOS / Watch Dogs SSH Login Installer ==="
 
-if [ -z "$BANNER_TEXT" ]; then
-    read -rp "Enter banner text (default: ctOS): " BANNER_TEXT
-    BANNER_TEXT="${BANNER_TEXT:-ctOS}"
+if [ -z "$BANNER_TEXT" ] && [ -r /dev/tty ]; then
+    read -rp "Enter banner text (default: ctOS): " BANNER_TEXT </dev/tty
 fi
+BANNER_TEXT="${BANNER_TEXT:-ctOS}"
 
-if [ -z "$IMAGE_PATH" ]; then
-    read -rp "Enter path to image (.jpg/.png) or leave empty to skip: " IMAGE_PATH
+if [ -z "$IMAGE_PATH" ] && [ -r /dev/tty ]; then
+    read -rp "Enter image path or URL (.jpg/.png) or leave empty to skip: " IMAGE_PATH </dev/tty
 fi
 
 # Install dependencies if missing
@@ -55,12 +56,22 @@ if ! command -v figlet >/dev/null 2>&1 || { [ -n "$IMAGE_PATH" ] && ! command -v
 fi
 
 mkdir -p "$INSTALL_DIR"
-cp "${SCRIPT_DIR}/banner.sh" "${INSTALL_DIR}/banner.sh"
+if [ -f "${SCRIPT_DIR}/banner.sh" ]; then
+    cp "${SCRIPT_DIR}/banner.sh" "${INSTALL_DIR}/banner.sh"
+else
+    curl -fsSL "${RAW_BASE}/banner.sh" -o "${INSTALL_DIR}/banner.sh"
+fi
 chmod +x "${INSTALL_DIR}/banner.sh"
 
-# Copy image if provided
+# Copy or download image if provided
 SAVED_IMAGE=""
-if [ -n "$IMAGE_PATH" ] && [ -f "$IMAGE_PATH" ]; then
+if [[ "$IMAGE_PATH" =~ ^https?:// ]]; then
+    EXT="${IMAGE_PATH%%\?*}"
+    EXT="${EXT##*.}"
+    [[ "$EXT" =~ ^(jpg|jpeg|png)$ ]] || EXT="jpg"
+    SAVED_IMAGE="${INSTALL_DIR}/banner.${EXT}"
+    curl -fsSL "$IMAGE_PATH" -o "$SAVED_IMAGE" || SAVED_IMAGE=""
+elif [ -n "$IMAGE_PATH" ] && [ -f "$IMAGE_PATH" ]; then
     EXT="${IMAGE_PATH##*.}"
     SAVED_IMAGE="${INSTALL_DIR}/banner.${EXT}"
     cp "$IMAGE_PATH" "$SAVED_IMAGE"

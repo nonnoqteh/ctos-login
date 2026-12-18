@@ -33,6 +33,16 @@
 
 ## 🚀 Quick Install
 
+### One-Line Install (No Git Required)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nonnoqteh/ctos-login/main/install.sh | bash -s -- --name "YourName" --image "https://example.com/image.jpg"
+```
+
+*(Or omit `--name` and `--image` to run interactively!)*
+
+### Git Clone Install
+
 Clone the repository and run the interactive installer:
 
 ```bash
@@ -133,6 +143,20 @@ Remove everything cleanly in one command:
 - 🔒 **فقط هنگام SSH اجرا می‌شود** تا توی شل‌های عادی و تکراری مزاحم نشود
 
 ### 🚀 نصب سریع
+
+#### نصب یک‌خطی (بدون نیاز به Git):
+
+</div>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nonnoqteh/ctos-login/main/install.sh | bash -s -- --name "YourName" --image "https://example.com/image.jpg"
+```
+
+<div dir="rtl">
+
+*(اگر `--name` و `--image` را نگذارید، به صورت تعاملی از شما می‌پرسد.)*
+
+#### نصب با Git Clone:
 
 </div>
 
