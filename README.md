@@ -33,13 +33,13 @@
 
 ## 🚀 Quick Install
 
-### One-Line Install (No Git Required)
+### One-Line Install (Includes Default Image)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nonnoqteh/ctos-login/main/install.sh | bash -s -- --name "YourName" --image "https://example.com/image.jpg"
+curl -fsSL https://raw.githubusercontent.com/nonnoqteh/ctos-login/main/install.sh | bash -s -- --name "YourName"
 ```
 
-*(Or omit `--name` and `--image` to run interactively!)*
+*(Uses the built-in green hands image automatically! Pass `--image "https://..."` for a custom image, `--image none` to disable the image, or omit flags to run interactively.)*
 
 ### Git Clone Install
 
@@ -144,17 +144,17 @@ Remove everything cleanly in one command:
 
 ### 🚀 نصب سریع
 
-#### نصب یک‌خطی (بدون نیاز به Git):
+#### نصب یک‌خطی (همراه با عکس پیش‌فرض، بدون نیاز به Git):
 
 </div>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nonnoqteh/ctos-login/main/install.sh | bash -s -- --name "YourName" --image "https://example.com/image.jpg"
+curl -fsSL https://raw.githubusercontent.com/nonnoqteh/ctos-login/main/install.sh | bash -s -- --name "YourName"
 ```
 
 <div dir="rtl">
 
-*(اگر `--name` و `--image` را نگذارید، به صورت تعاملی از شما می‌پرسد.)*
+*(عکس دست‌های سبز به صورت خودکار دانلود و تنظیم می‌شود! برای عکس دلخواه `--image "https://..."` و برای بدون عکس `--image none` بدهید.)*
 
 #### نصب با Git Clone:
 

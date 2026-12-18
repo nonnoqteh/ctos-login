@@ -33,16 +33,16 @@ done
 echo "=== ctOS / Watch Dogs SSH Login Installer ==="
 
 if [ -z "$BANNER_TEXT" ] && [ -r /dev/tty ]; then
-    read -rp "Enter banner text (default: ctOS): " BANNER_TEXT </dev/tty
+    read -rp "Enter banner text (default: non.noqteh): " BANNER_TEXT </dev/tty
 fi
-BANNER_TEXT="${BANNER_TEXT:-ctOS}"
+BANNER_TEXT="${BANNER_TEXT:-non.noqteh}"
 
 if [ -z "$IMAGE_PATH" ] && [ -r /dev/tty ]; then
-    read -rp "Enter image path or URL (.jpg/.png) or leave empty to skip: " IMAGE_PATH </dev/tty
+    read -rp "Enter custom image path/URL (leave empty for default hands image, or 'none' to disable): " IMAGE_PATH </dev/tty
 fi
 
 # Install dependencies if missing
-if ! command -v figlet >/dev/null 2>&1 || { [ -n "$IMAGE_PATH" ] && ! command -v chafa >/dev/null 2>&1; }; then
+if ! command -v figlet >/dev/null 2>&1 || { [ "$IMAGE_PATH" != "none" ] && ! command -v chafa >/dev/null 2>&1; }; then
     echo "[*] Installing required packages (figlet, chafa)..."
     if command -v apt-get >/dev/null 2>&1; then
         sudo apt-get update -qq && sudo apt-get install -y -qq figlet chafa
@@ -63,15 +63,24 @@ else
 fi
 chmod +x "${INSTALL_DIR}/banner.sh"
 
-# Copy or download image if provided
+# Copy or download image (uses built-in default image unless 'none')
 SAVED_IMAGE=""
-if [[ "$IMAGE_PATH" =~ ^https?:// ]]; then
+if [ "$IMAGE_PATH" = "none" ]; then
+    SAVED_IMAGE=""
+elif [ -z "$IMAGE_PATH" ]; then
+    SAVED_IMAGE="${INSTALL_DIR}/banner.jpg"
+    if [ -f "${SCRIPT_DIR}/assets/banner.jpg" ]; then
+        cp "${SCRIPT_DIR}/assets/banner.jpg" "$SAVED_IMAGE"
+    else
+        curl -fsSL "${RAW_BASE}/assets/banner.jpg" -o "$SAVED_IMAGE" || SAVED_IMAGE=""
+    fi
+elif [[ "$IMAGE_PATH" =~ ^https?:// ]]; then
     EXT="${IMAGE_PATH%%\?*}"
     EXT="${EXT##*.}"
     [[ "$EXT" =~ ^(jpg|jpeg|png)$ ]] || EXT="jpg"
     SAVED_IMAGE="${INSTALL_DIR}/banner.${EXT}"
     curl -fsSL "$IMAGE_PATH" -o "$SAVED_IMAGE" || SAVED_IMAGE=""
-elif [ -n "$IMAGE_PATH" ] && [ -f "$IMAGE_PATH" ]; then
+elif [ -f "$IMAGE_PATH" ]; then
     EXT="${IMAGE_PATH##*.}"
     SAVED_IMAGE="${INSTALL_DIR}/banner.${EXT}"
     cp "$IMAGE_PATH" "$SAVED_IMAGE"
