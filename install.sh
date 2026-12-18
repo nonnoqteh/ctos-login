@@ -103,12 +103,30 @@ sed -i '/# === ctOS Login ===/,/# === End ctOS Login ===/d' "$BASHRC_FILE"
 
 cat >> "$BASHRC_FILE" << 'EOF'
 # === ctOS Login ===
-if [ -n "$SSH_CONNECTION" ] && [ -z "$DEDSEC_SHOWN" ]; then
+if { [ -n "$SSH_CONNECTION" ] || [ -n "$SSH_TTY" ]; } && [ -z "$DEDSEC_SHOWN" ]; then
     export DEDSEC_SHOWN=1
     [ -x "$HOME/.config/ctos-login/banner.sh" ] && "$HOME/.config/ctos-login/banner.sh"
 fi
 # === End ctOS Login ===
 EOF
+
+# Ensure login shells load ~/.bashrc if ~/.bash_profile exists
+if [ -f "${HOME}/.bash_profile" ] && ! grep -q '\.bashrc' "${HOME}/.bash_profile"; then
+    printf '\n[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"\n' >> "${HOME}/.bash_profile"
+fi
+
+# Also hook into ~/.zshrc if user uses zsh
+if [ -f "${HOME}/.zshrc" ]; then
+    sed -i '/# === ctOS Login ===/,/# === End ctOS Login ===/d' "${HOME}/.zshrc"
+    cat >> "${HOME}/.zshrc" << 'EOF'
+# === ctOS Login ===
+if { [ -n "$SSH_CONNECTION" ] || [ -n "$SSH_TTY" ]; } && [ -z "$DEDSEC_SHOWN" ]; then
+    export DEDSEC_SHOWN=1
+    [ -x "$HOME/.config/ctos-login/banner.sh" ] && "$HOME/.config/ctos-login/banner.sh"
+fi
+# === End ctOS Login ===
+EOF
+fi
 
 echo "[+] Installed successfully!"
 echo "    Test now with: DEDSEC_SHOWN= SSH_CONNECTION=1 bash"
