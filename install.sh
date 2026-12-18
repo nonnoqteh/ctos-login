@@ -32,13 +32,15 @@ done
 
 echo "=== ctOS / Watch Dogs SSH Login Installer ==="
 
-if [ -z "$BANNER_TEXT" ] && [ -r /dev/tty ]; then
-    read -rp "Enter banner text (default: non.noqteh): " BANNER_TEXT </dev/tty
+if [ -z "$BANNER_TEXT" ] && [ -r /dev/tty ] && [ -w /dev/tty ]; then
+    printf "Enter banner text (default: non.noqteh): " >/dev/tty
+    read -r BANNER_TEXT </dev/tty || true
 fi
 BANNER_TEXT="${BANNER_TEXT:-non.noqteh}"
 
-if [ -z "$IMAGE_PATH" ] && [ -r /dev/tty ]; then
-    read -rp "Enter custom image path/URL (leave empty for default hands image, or 'none' to disable): " IMAGE_PATH </dev/tty
+if [ -z "$IMAGE_PATH" ] && [ -r /dev/tty ] && [ -w /dev/tty ]; then
+    printf "Enter custom image path/URL (leave empty for default hands image, or 'none' to disable): " >/dev/tty
+    read -r IMAGE_PATH </dev/tty || true
 fi
 
 # Install dependencies if missing
